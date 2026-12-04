@@ -1,11 +1,5 @@
-name: Run neuron simulation
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - '**.py'
-      - 'requirements.txt'
-      - '.github/workflows/simulate.yml'
+name: Run reconstruction
+on: [workflow_dispatch, push]
 permissions:
   contents: read
 jobs:
@@ -17,8 +11,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python model.py
+      - run: python run.py
       - uses: actions/upload-artifact@v4
         with:
-          name: neuron-results
+          name: reconstruction-results
           path: results/
